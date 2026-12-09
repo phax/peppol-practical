@@ -168,11 +168,11 @@
   Updating the SML is mandatory - you <strong>must</strong> do this.
 </p>
 <p>  
-  Note: remember to only use test SMP certificates with the SMK, and production SMP certificates with the SML.
+  Note: remember to only use test SMP certificates with the T-SML, and production SMP certificates with the SML.
 </p>
 
 <p>
-  The SMK/SML links your SMP-ID with your SMP certificate and your public SMP-URL.
+  The T-SML/SML links your SMP-ID with your SMP certificate and your public SMP-URL.
   In case of a certificate update, the SML offers a special SOAP interface to indicate a future certificate change.
   This interface can only be used, if the certificate exchange happens in the future, and the date provided must at least
     be tomorrow (the day after the date of request).

@@ -138,9 +138,9 @@
     </ul>
   </li>
   <li>
-    <strong>SMK/SML</strong>
+    <strong>T-SML/SML</strong>
     <ul>
-      <li>The SMK requires requests to contain an SMP Pilot Certificate to perform writing operations (mTLS)</li>
+      <li>The T-SML requires requests to contain an SMP Pilot Certificate to perform writing operations (mTLS)</li>
       <li>The SML requires requests to contain an SMP Production Certificate to perform writing operations (mTLS)</li>
     </ul>
   </li>

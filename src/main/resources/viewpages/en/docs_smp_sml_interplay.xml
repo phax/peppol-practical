@@ -55,7 +55,7 @@
   <ul>
     <li>You have a running instance of an SMP server (that follows the Peppol SMP specification)</li>
     <li>The SMP server runs on a publicly accessible web server that has a DNS name assigned</li>
-    <li>You have a Peppol SMP X.509 certificate that is compatible with the SML you want to interact with (production certificate for SML, test certificate for SMK)</li>
+    <li>You have a Peppol SMP X.509 certificate that is compatible with the SML you want to interact with (production certificate for SML, test certificate for T-SML)</li>
     <li>You have chosen a so called <em>SMP-ID</em> that <strong>must not be changed</strong> afterwards</li>
     <li>The SMP server exposes the mandatory read-only APIs exclusively on port 443 with https</li>
   </ul>
@@ -209,7 +209,7 @@
       <em>ID-VALUE</em> is also part of the input parameter - the value part of the participant identifier<br />
       <em>DNSZONE</em> is the DNS zone in which the SML operates -
         for the production SML that is <code>participant.sml.prod.tech.peppol.org</code> and
-        for the test SMK this is <code>participant.sml.test.tech.peppol.org</code>.<br />
+        for the test T-SML this is <code>participant.sml.test.tech.peppol.org</code>.<br />
       The DNS entry itself is a <em>NAPTR</em> record pointing to the SMP URL (!) 
         provided at the SMP to SML registration process (see above).<br />
     </li>

@@ -60,7 +60,7 @@
       <li>Test: <code>test-directory.peppol.eu</code></li>
     </ul>
   </li>
-  <li>Allow TCP port <code>443</code> to SMK/SML
+  <li>Allow TCP port <code>443</code> to T-SML/SML
     <ul>
       <li>Production: <code>participant.sml.prod.tech.peppol.org</code></li>
       <li>Test: <code>participant.sml.test.tech.peppol.org</code></li>

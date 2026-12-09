@@ -537,12 +537,15 @@
       </td>
     </tr>
     <tr>
-      <td>SMK</td>
+      <td>
+        SMK
+        <br/><em><small>deprecated</small></em>
+      </td>
       <td></td>
       <td>
-        Test version of the <em>SML</em> ('K' comes before 'L' like testing comes before production).
-        Currently operated by <em>OpenPeppol</em>.
-        See <a href="https://docs.peppol.eu/edelivery">https://docs.peppol.eu/edelivery</a> for the specification.
+        Former name of the test version of the <em>SML</em> ('K' comes before 'L' like testing comes before production),
+        used while the SML was operated by the European Commission.
+        Superseded by <em>T-SML</em>.
       </td>
     </tr>
     <tr>
@@ -601,6 +604,15 @@
       </td>
       <td>Secure Trusted Asynchronous Reliable Transport</td>
       <td>Legacy Peppol transport protocol, based on the Webservice stack. Was superseded by <em>AS2</em> which was superseded by <em>AS4</em>.</td>
+    </tr>
+    <tr>
+      <td>T-SML</td>
+      <td>Test SML</td>
+      <td>
+        Test version of the <em>SML</em>. Formerly called <em>SMK</em>.
+        Currently operated by <em>OpenPeppol</em>.
+        See <a href="https://docs.peppol.eu/edelivery">https://docs.peppol.eu/edelivery</a> for the specification.
+      </td>
     </tr>
     <tr>
       <td>TA</td>
