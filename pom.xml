@@ -80,7 +80,7 @@
       <dependency>
         <groupId>com.helger.commons</groupId>
         <artifactId>ph-commons-bom</artifactId>
-        <version>12.9.1</version>
+        <version>12.9.2</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -309,9 +309,22 @@
 
   <build>
     <resources>
+      <!-- Only the version file is filtered: other properties files contain ${...} placeholders that must stay literal -->
       <resource>
         <directory>${basedir}/src/main/resources</directory>
         <targetPath>${project.build.directory}/classes</targetPath>
+        <filtering>true</filtering>
+        <includes>
+          <include>peppol-practical-version.properties</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>${basedir}/src/main/resources</directory>
+        <targetPath>${project.build.directory}/classes</targetPath>
+        <filtering>false</filtering>
+        <excludes>
+          <exclude>peppol-practical-version.properties</exclude>
+        </excludes>
       </resource>
       <resource>
         <directory>${basedir}/src/main/webapp</directory>
