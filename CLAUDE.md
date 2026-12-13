@@ -60,6 +60,10 @@ All from the `com.helger` ecosystem — do not introduce alternatives:
 - Test data from `peppol-testfiles` dependency
 - Surefire runs with `-Xmx1024m`
 
+## Runtime version
+
+The application version is available at runtime via `com.helger.peppol.CPeppolPracticalVersion.BUILD_VERSION` (and `BUILD_TIMESTAMP`), read via ph-commons `BuildVersionInfo` from `src/main/resources/peppol-practical-version.properties`, which Maven filters (`${project.version}`, `${maven.build.timestamp}`). Only that file is filtered (see the `<resources>` in `pom.xml`); `application.properties` keeps its `${...}` placeholders literal, so never widen the filter to all `*.properties` files.
+
 ## Configuration
 
 - `src/main/resources/application.properties` — main config (data path, rate limits, truststores, reCAPTCHA)
