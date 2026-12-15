@@ -17,6 +17,7 @@
 package com.helger.peppol.servlet;
 
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 
 import org.jspecify.annotations.NonNull;
@@ -130,7 +131,7 @@ public final class AppWebAppListener extends WebAppListenerBootstrap
     if (false)
       try
       {
-        final URL url = new URL ("http://www.orf.at");
+        final URL url = URI.create ("http://www.orf.at").toURL ();
         final HttpURLConnection con = (HttpURLConnection) url.openConnection ();
         // On server: sun.net.www.protocol.http.HttpURLConnection
         LOGGER.info ("!!! URL Connection of type " + con.getClass ().getName ());

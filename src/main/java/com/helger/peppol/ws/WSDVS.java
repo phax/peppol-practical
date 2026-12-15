@@ -43,6 +43,8 @@ import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.http.CHttp;
 import com.helger.http.CHttpHeader;
 import com.helger.io.file.FileHelper;
+import com.helger.peppol.api.ratelimit.IRateLimiter;
+import com.helger.peppol.api.ratelimit.SlidingWindowRateLimiter;
 import com.helger.peppol.api.rest.AbstractAPIExecutor;
 import com.helger.peppol.api.rest.PeppolAPIHelper;
 import com.helger.peppol.app.CPPApp;
@@ -56,6 +58,7 @@ import com.helger.peppol.wsclient2.TriStateType;
 import com.helger.peppol.wsclient2.ValidateFaultError;
 import com.helger.peppol.wsclient2.ValidationResultType;
 import com.helger.peppol.wsclient2.WSDVSPort;
+import com.helger.phive.api.execute.ValidationContext;
 import com.helger.phive.api.execute.ValidationExecutionManager;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
 import com.helger.phive.api.result.ValidationResult;
@@ -74,8 +77,6 @@ import com.helger.text.locale.LocaleCache;
 import com.helger.web.scope.mgr.WebScoped;
 import com.helger.xml.serialize.read.DOMReader;
 
-import es.moki.ratelimitj.core.limiter.request.RequestLimitRule;
-import es.moki.ratelimitj.inmemory.request.InMemorySlidingWindowRequestRateLimiter;
 import jakarta.annotation.Resource;
 import jakarta.jws.WebService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -107,7 +108,7 @@ public class WSDVS implements WSDVSPort
   @Resource
   private WebServiceContext m_aWSContext;
 
-  private final InMemorySlidingWindowRequestRateLimiter m_aRequestRateLimiter;
+  private final IRateLimiter m_aRequestRateLimiter;
 
   public WSDVS ()
   {
@@ -117,8 +118,7 @@ public class WSDVS implements WSDVSPort
     {
       // 2 request per second, per key
       // Note: duration must be > 1 second
-      m_aRequestRateLimiter = new InMemorySlidingWindowRequestRateLimiter (RequestLimitRule.of (Duration.ofSeconds (nDurationSecs),
-                                                                                                nRequestsInDuration));
+      m_aRequestRateLimiter = new SlidingWindowRateLimiter (Duration.ofSeconds (nDurationSecs), nRequestsInDuration);
       LOGGER.info ("Installed validation API rate limiter with a maximum of " +
                    nRequestsInDuration +
                    " requests per " +
@@ -159,7 +159,7 @@ public class WSDVS implements WSDVSPort
 
     final String sRemoteAddr = PeppolAPIHelper.getRemoteIPAddrProxyAware (aHttpRequest);
     final String sRateLimitKey = "ip:" + sRemoteAddr;
-    final boolean bOverRateLimit = m_aRequestRateLimiter != null ? m_aRequestRateLimiter.overLimitWhenIncremented (sRateLimitKey)
+    final boolean bOverRateLimit = m_aRequestRateLimiter != null ? m_aRequestRateLimiter.isOverLimitWhenIncremented (sRateLimitKey)
                                                                  : false;
 
     final String sInvocationUniqueID = Integer.toString (INVOCATION_COUNTER.incrementAndGet ());
@@ -261,11 +261,10 @@ public class WSDVS implements WSDVSPort
       final StopWatch aSW = StopWatch.createdStarted ();
 
       // Start validating
-      final ValidationResultList aVRL = ValidationExecutionManager.executeValidation (IValidityDeterminator.createDefault (),
-                                                                                      aVES,
+      final ValidationResultList aVRL = ValidationExecutionManager.executeValidation (aVES,
                                                                                       ValidationSourceXML.create ("uploaded-file",
                                                                                                                   aXMLDoc),
-                                                                                      aDisplayLocale);
+                                                                                      ValidationContext.createDefault (aDisplayLocale));
 
       // Result object
       final ResponseType ret = new ResponseType ();
