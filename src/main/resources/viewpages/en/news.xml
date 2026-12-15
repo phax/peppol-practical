@@ -44,6 +44,51 @@
   <div id="tabs-news" class="tab-pane active" role="tabpanel">
 
 
+    <h3>2026-12-11 - phoss AP 0.15.0 release</h3>
+
+    <p>
+      phoss AP 0.15.0 was released.
+      It notifies when no MLS is received for a sent document within the MLS SLA, and the MLS of a received document can now be followed via the API.
+      The <code>MLS_TYPE</code> can be chosen per transmission, and failed transactions are now archived as well.
+      Several multi-instance fixes were made (SBDH duplicate detection, Peppol Reporting sent only once) and DB2, MySQL and MariaDB support was improved.
+      The Docker image is now based on Java 25, built for amd64 and arm64, and mitigates CVE-2026-114938 ("Java2Shell").
+      This version contains breaking API changes for custom extensions.
+    </p>
+    <ul>
+      <li><a href="https://github.com/phax/phoss-ap/releases/tag/phoss-ap-parent-pom-0.15.0">Download phoss AP 0.15.0</a></li>
+      <li><a href="https://hub.docker.com/r/phelger/phoss-ap">Grab it from Docker Hub</a></li>
+      <li><a href="https://github.com/phax/phoss-ap/wiki/News-and-noteworthy">Detailed Change Log</a></li>
+    </ul>
+
+    <h3>2026-12-06 - Phorm 3.1.0 release</h3>
+
+    <p>
+      Phorm 3.1.0 was released.
+      The validation results now contain the versioned phive result format 2.0, extended with the previous fields so that existing clients stay compatible.
+      Most of the rules are now compiled with <a href="https://github.com/phax/phoxtrot/" target="_blank">phoxtrot</a>.
+      The built-in rules can be disabled, so that only the rules of external repositories are used.
+      The Docker image <code>phelger/phorm</code> is now built for amd64 and arm64.
+    </p>
+    <ul>
+      <li><a href="https://github.com/phax/phorm/releases/tag/phorm-3.1.0">Download Phorm 3.1.0</a></li>
+      <li><a href="https://hub.docker.com/r/phelger/phorm">Grab it from Docker Hub</a></li>
+      <li><a href="https://github.com/phax/phorm#news-and-noteworthy">Detailed Change Log</a></li>
+    </ul>
+
+    <h3>2026-11-29 - Phorm 3.0.0 release</h3>
+
+    <p>
+      Phorm 3.0.0 was released. It is a new major version with Java 21 as the baseline.
+      It supports external local validation repositories, including admin APIs to list and reload them.
+      Validation reports can now also be created as PDF, and the hybrid validation auto-detects the country from the embedded XML.
+      The Docker image mitigates CVE-2026-114938 ("Java2Shell").
+    </p>
+    <ul>
+      <li><a href="https://github.com/phax/phorm/releases/tag/phorm-3.0.0">Download Phorm 3.0.0</a></li>
+      <li><a href="https://hub.docker.com/r/phelger/phorm">Grab it from Docker Hub</a></li>
+      <li><a href="https://github.com/phax/phorm#news-and-noteworthy">Detailed Change Log</a></li>
+    </ul>
+
     <h3>2026-11-20 - Document Validation extended</h3>
     
     <p>
@@ -99,6 +144,35 @@
 <li><code>org.peppol.pint.ae:invoice-self-billing:2026.11</code> - Peppol PINT AE Invoice Self-Billing (UBL) 2026-11 (aka 1.0.5)</li>
 <li><code>de.zugferd:extended:2.5.2-ph1</code> - ZUGFeRD 2.5.2-ph1 (EXTENDED)</li>
 </ul>
+
+    <h3>2026-11-18 - phoss SMP 8.8.0 release</h3>
+
+    <p>
+      phoss SMP 8.8.0 was released.
+      It adds a read-only mode for additional SMP instances that answer public queries on the backend of a writable SMP instance, and a bulk change of the Service Group owner.
+      Cancelling an outbound participant migration now also removes it from the SML (requires DomiSML 5.1 or later).
+      This version fixes several issues of the SQL backend on Oracle and DB2, and of OASIS BDXR SMP v2 Redirects.
+    </p>
+    <ul>
+      <li><a href="https://github.com/phax/phoss-smp/releases/tag/phoss-smp-parent-pom-8.8.0">Download phoss SMP 8.8.0</a></li>
+      <li><a href="https://hub.docker.com/r/phelger/">Grab it from Docker Hub</a></li>
+      <li><a href="https://github.com/phax/phoss-smp/wiki/News-and-noteworthy">Detailed Change Log</a></li>
+    </ul>
+
+    <h3>2026-11-16 - phoss AP 0.14.0 release</h3>
+
+    <p>
+      phoss AP 0.14.0 was released.
+      It contains many fixes for deployments with more than one instance on one database, and improves the MLS correlation and forwarding.
+      The AS4 send timeouts are now configurable.
+      It updates to phase4 4.9.2, which fixes the WSS4J vulnerability CVE-2026-115690.
+      This version contains breaking API changes for custom extensions.
+    </p>
+    <ul>
+      <li><a href="https://github.com/phax/phoss-ap/releases/tag/phoss-ap-parent-pom-0.14.0">Download phoss AP 0.14.0</a></li>
+      <li><a href="https://hub.docker.com/r/phelger/phoss-ap">Grab it from Docker Hub</a></li>
+      <li><a href="https://github.com/phax/phoss-ap/wiki/News-and-noteworthy">Detailed Change Log</a></li>
+    </ul>
 
     <h3>2026-11-04 - Initial version of zugferd-to-peppol-bis 1.0.0 released</h3>
 
@@ -440,6 +514,19 @@
 <li><code>dk.oioubl:utility-statement:1.17.1</code></li>
 </ul>
 
+    <h3>2026-09-24 - phoss AP 0.13.0 release</h3>
+
+    <p>
+      phoss AP 0.13.0 was released.
+      The SMP circuit breakers were reworked: they no longer suspend healthy SMPs, they are configurable, observable and resettable at runtime.
+      The SMP timeouts are configurable, the positive MLS can be triggered by the Receiver Backend, and participant IDs can be excluded from Peppol Reporting.
+    </p>
+    <ul>
+      <li><a href="https://github.com/phax/phoss-ap/releases/tag/phoss-ap-parent-pom-0.13.0">Download phoss AP 0.13.0</a></li>
+      <li><a href="https://hub.docker.com/r/phelger/phoss-ap">Grab it from Docker Hub</a></li>
+      <li><a href="https://github.com/phax/phoss-ap/wiki/News-and-noteworthy">Detailed Change Log</a></li>
+    </ul>
+
     <h3>2026-09-07 - MLS page updated</h3>
     
     <p>
@@ -750,6 +837,21 @@
 <li><code>org.oasis-open:workreport:2.5-CS01</code></li>
 </ul>
 
+    <h3>2026-09-02 - phoss AP 0.12.0 release</h3>
+
+    <p>
+      phoss AP 0.12.0 was released.
+      Every verifier and document forwarder now has its own ID, a copy of every self-generated MLS can be forwarded to C4, and documents failing the inbound verification can optionally still be forwarded.
+      Factur-X / ZUGFeRD PDFs are verified with the Phorm hybrid validation, and the verification results are persisted.
+      The Docker image can run as an arbitrary non-root UID (e.g. Kubernetes and OpenShift).
+      This version contains breaking API changes for custom extensions.
+    </p>
+    <ul>
+      <li><a href="https://github.com/phax/phoss-ap/releases/tag/phoss-ap-parent-pom-0.12.0">Download phoss AP 0.12.0</a></li>
+      <li><a href="https://hub.docker.com/r/phelger/phoss-ap">Grab it from Docker Hub</a></li>
+      <li><a href="https://github.com/phax/phoss-ap/wiki/News-and-noteworthy">Detailed Change Log</a></li>
+    </ul>
+
     <h3>2026-08-19 - Document Validation extended</h3>
 
     <p>
@@ -774,6 +876,19 @@
 <li><code>de.zugferd:extended:2.5.2</code> - ZUGFeRD 2.5.2 (EXTENDED)</li>
 <li><code>de.zugferd:minimum:2.5.2</code> - ZUGFeRD 2.5.2 (MINIMUM)</li>
 </ul>
+
+    <h3>2026-08-05 - phoss AP 0.11.0 release</h3>
+
+    <p>
+      phoss AP 0.11.0 was released.
+      It fixes the SMP client caching and adds Operations APIs for transaction auditing, payload inspection and manual re-forwarding.
+      It implements the MLS <code>MLS_TO</code> fallback for the SMP lookup, and adds three custom fields to outbound transactions.
+    </p>
+    <ul>
+      <li><a href="https://github.com/phax/phoss-ap/releases/tag/phoss-ap-parent-pom-0.11.0">Download phoss AP 0.11.0</a></li>
+      <li><a href="https://hub.docker.com/r/phelger/phoss-ap">Grab it from Docker Hub</a></li>
+      <li><a href="https://github.com/phax/phoss-ap/wiki/News-and-noteworthy">Detailed Change Log</a></li>
+    </ul>
 
     <h3>2026-08-03 - Document Validation extended</h3>
 
@@ -1012,6 +1127,57 @@
 <li><code>de.zugferd:extended:2.5</code> - ZUGFeRD 2.5 (EXTENDED)</li>
 <li><code>de.zugferd:minimum:2.5</code> - ZUGFeRD 2.5 (MINIMUM)</li>
 </ul>
+
+    <h3>2026-07-19 - Phorm 2.2.0 release</h3>
+
+    <p>
+      Phorm 2.2.0 was released.
+      It switched to the aggregating <code>phive-rules-all</code> module, so that all available rule sets are registered automatically.
+      It updates to phive 12.1.0, phive-rules 4.4.0 and ph-schematron 10.0.0.
+    </p>
+    <ul>
+      <li><a href="https://github.com/phax/phorm/releases/tag/phorm-2.2.0">Download Phorm 2.2.0</a></li>
+      <li><a href="https://hub.docker.com/r/phelger/phorm">Grab it from Docker Hub</a></li>
+      <li><a href="https://github.com/phax/phorm#news-and-noteworthy">Detailed Change Log</a></li>
+    </ul>
+
+    <h3>2026-06-22 - phoss AP 0.10.0 release</h3>
+
+    <p>
+      phoss AP 0.10.0 was released.
+      It adds a machine-readable OpenAPI 3 specification of all REST endpoints and a detailed mapping of validation results to MLS.
+      It fixes the Peppol Reporting end user ID for outbound documents, and no longer sends an MLS for MLR messages.
+      This version contains breaking API changes for custom extensions.
+    </p>
+    <ul>
+      <li><a href="https://github.com/phax/phoss-ap/releases/tag/phoss-ap-parent-pom-0.10.0">Download phoss AP 0.10.0</a></li>
+      <li><a href="https://hub.docker.com/r/phelger/phoss-ap">Grab it from Docker Hub</a></li>
+      <li><a href="https://github.com/phax/phoss-ap/wiki/News-and-noteworthy">Detailed Change Log</a></li>
+    </ul>
+
+    <h3>2026-05-17 - phoss AP 0.9.0 release</h3>
+
+    <p>
+      phoss AP 0.9.0 was released.
+      It adds secondary forwarders, an optional OpenTelemetry integration, database backed AS4 duplicate detection, a configurable certificate revocation soft-fail mode and a cleanup scheduler for archived transactions.
+    </p>
+    <ul>
+      <li><a href="https://github.com/phax/phoss-ap/releases/tag/phoss-ap-parent-pom-0.9.0">Download phoss AP 0.9.0</a></li>
+      <li><a href="https://hub.docker.com/r/phelger/phoss-ap">Grab it from Docker Hub</a></li>
+      <li><a href="https://github.com/phax/phoss-ap/wiki/News-and-noteworthy">Detailed Change Log</a></li>
+    </ul>
+
+    <h3>2026-05-14 - Phorm 2.1.0 release</h3>
+
+    <p>
+      Phorm 2.1.0 was released.
+      It adds the new API <code>/api/hybrid_validate</code> for ZUGFeRD / Factur-X hybrid PDF invoices, which validates the PDF carrier with <a href="https://github.com/phax/kaltblut" target="_blank">kaltblut</a> and the embedded invoice XML in one call.
+    </p>
+    <ul>
+      <li><a href="https://github.com/phax/phorm/releases/tag/phorm-2.1.0">Download Phorm 2.1.0</a></li>
+      <li><a href="https://hub.docker.com/r/phelger/phorm">Grab it from Docker Hub</a></li>
+      <li><a href="https://github.com/phax/phorm#news-and-noteworthy">Detailed Change Log</a></li>
+    </ul>
 
     <h3>2026-05-12 - Document Validation extended</h3>
     
