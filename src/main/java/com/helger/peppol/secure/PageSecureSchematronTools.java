@@ -223,7 +223,7 @@ public final class PageSecureSchematronTools extends AbstractAppWebPage
               try
               {
                 // Read Schematron
-                final SchematronResourceSCH aSch = new SchematronResourceSCH (aRes);
+                final SchematronResourceSCH aSch = SchematronResourceSCH.builder (aRes).build ();
                 if (!aSch.isValidSchematron ())
                   throw new SchematronPreprocessException ("Invalid Schematron!");
                 final Document aXSLT = aSch.getXSLTProvider ().getXSLTDocument ();
