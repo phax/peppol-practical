@@ -217,7 +217,14 @@ public final class PageSecureSchematronTools extends AbstractAppWebPage
           {
             final IReadableResource aRes = aVE.getValidationArtefact ().getRuleResource ();
             final IValidationType aType = aVE.getValidationArtefact ().getValidationType ();
-            if (aType == EValidationType.SCHEMATRON_PURE_XPATH2 || aType == EValidationType.SCHEMATRON_SCH_ISO_XSLT2)
+            if (aType == EValidationType.SCHEMATRON_PURE_XPATH2 ||
+                aType == EValidationType.SCHEMATRON_PURE_XSLT1 ||
+                aType == EValidationType.SCHEMATRON_PURE_XSLT2 ||
+                aType == EValidationType.SCHEMATRON_PURE_XSLT3 ||
+                aType == EValidationType.SCHEMATRON_SCH_ISO_XSLT2 ||
+                aType == EValidationType.SCHEMATRON_SCHXSLT1_XSLT1 ||
+                aType == EValidationType.SCHEMATRON_SCHXSLT1_XSLT2 ||
+                aType == EValidationType.SCHEMATRON_SCHXSLT2_XSLT3)
             {
               IHCNode aTabContent;
               try
@@ -249,7 +256,9 @@ public final class PageSecureSchematronTools extends AbstractAppWebPage
               aTabBox.addTab ("t" + aTabBox.getTabCount (), FilenameHelper.getBaseName (aRes.getPath ()), aTabContent);
             }
             else
-              if (aType == EValidationType.SCHEMATRON_XSLT2)
+              if (aType == EValidationType.SCHEMATRON_XSLT1 ||
+                  aType == EValidationType.SCHEMATRON_XSLT2 ||
+                  aType == EValidationType.SCHEMATRON_XSLT3)
               {
                 final IHCNode aTabContent = info ("This is already XSLT");
                 aTabBox.addTab ("t" + aTabBox.getTabCount (),
