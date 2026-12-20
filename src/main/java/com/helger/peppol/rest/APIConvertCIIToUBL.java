@@ -57,7 +57,7 @@ import un.unece.uncefact.data.standard.crossindustryinvoice._100.CrossIndustryIn
  *
  * @author Philip Helger
  */
-public final class APIConvertCIIToUBL extends AbstractJsonBasedAPIExecutor
+public final class APIConvertCIIToUBL extends AbstractJsonBasedAPIExecutor <APIConvertCIIToUBL>
 {
   public static final String PARAM_SIMPLE_RESPONSE = "simple-response";
   public static final boolean DEFAULT_SIMPLE_RESPONSE = false;

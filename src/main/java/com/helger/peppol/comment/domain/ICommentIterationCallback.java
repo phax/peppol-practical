@@ -20,13 +20,14 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.base.callback.ICallback;
 
 /**
  * Callback interface for iterating all comments within a comment thread
  *
  * @author Philip Helger
  */
-public interface ICommentIterationCallback
+public interface ICommentIterationCallback extends ICallback
 {
   /**
    * Called for each comment within a comment thread

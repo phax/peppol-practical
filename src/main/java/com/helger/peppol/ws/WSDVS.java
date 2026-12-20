@@ -31,6 +31,7 @@ import org.w3c.dom.Document;
 
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.io.EAppend;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.rt.StackTraceHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.timing.StopWatch;
@@ -134,7 +135,7 @@ public class WSDVS implements WSDVSPort
 
   private static void _throw (@NonNull final String s) throws ValidateFaultError
   {
-    LOGGER.error ("Error in SOAP WS validation: " + s);
+    LOGGER.error ("Error in SOAP WS validation: " + LogEscapeHelper.getEscaped (s));
 
     throw new ValidateFaultError (s, s);
   }
@@ -188,11 +189,11 @@ public class WSDVS implements WSDVSPort
     });
 
     LOGGER.info ("Start validating business document with SOAP WS; source [" +
-                 sRemoteAddr +
+                 LogEscapeHelper.getEscaped (sRemoteAddr) +
                  ":" +
                  aHttpRequest.getRemotePort () +
                  "]; VESID '" +
-                 aValidationRequest.getVESID () +
+                 LogEscapeHelper.getEscaped (aValidationRequest.getVESID ()) +
                  "'; Payload: " +
                  StringHelper.getLength (aValidationRequest.getXML ()) +
                  " bytes;" +
@@ -208,7 +209,7 @@ public class WSDVS implements WSDVSPort
       {
         // Too Many Requests
         if (LOGGER.isDebugEnabled ())
-          LOGGER.debug ("REST search rate limit exceeded for " + sRateLimitKey);
+          LOGGER.debug ("REST search rate limit exceeded for " + LogEscapeHelper.getEscaped (sRateLimitKey));
 
         final HttpServletResponse aResponse = (HttpServletResponse) m_aWSContext.getMessageContext ()
                                                                                 .get (MessageContext.SERVLET_RESPONSE);

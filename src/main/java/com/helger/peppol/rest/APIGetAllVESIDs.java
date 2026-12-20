@@ -28,7 +28,7 @@ import com.helger.photon.api.IAPIDescriptor;
 import com.helger.photon.app.PhotonUnifiedResponse;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 
-public final class APIGetAllVESIDs extends AbstractPPAPIExecutor
+public final class APIGetAllVESIDs extends AbstractPPAPIExecutor <APIGetAllVESIDs>
 {
   @Override
   protected void invokeAPI (@NonNull @Nonempty final String sLogPrefix,

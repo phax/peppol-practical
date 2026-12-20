@@ -19,7 +19,8 @@ package com.helger.peppol.rest;
 import com.helger.peppol.api.rest.AbstractAPIExecutor;
 import com.helger.peppol.app.CPPApp;
 
-public abstract class AbstractPPAPIExecutor extends AbstractAPIExecutor
+public abstract class AbstractPPAPIExecutor <IMPLTYPE extends AbstractPPAPIExecutor <IMPLTYPE>> extends
+                                            AbstractAPIExecutor <IMPLTYPE>
 {
   protected AbstractPPAPIExecutor ()
   {

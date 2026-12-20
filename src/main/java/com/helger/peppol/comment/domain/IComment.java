@@ -25,7 +25,6 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.style.MustImplementEqualsAndHashcode;
-import com.helger.base.state.EChange;
 import com.helger.base.type.ITypedObject;
 import com.helger.datetime.domain.IHasCreationDateTime;
 import com.helger.datetime.domain.IHasLastModificationDateTime;
@@ -62,16 +61,6 @@ public interface IComment extends
   ECommentState getState ();
 
   /**
-   * Change the state of the comment.
-   *
-   * @param eState
-   *        The new state. May not be <code>null</code>.
-   * @return {@link EChange}
-   */
-  @NonNull
-  EChange setState (@NonNull ECommentState eState);
-
-  /**
    * @return <code>true</code> if this comment was deleted
    */
   boolean isDeleted ();
@@ -84,20 +73,10 @@ public interface IComment extends
   int getEditCount ();
 
   /**
-   * Increment the edit count and set the last modification date time to now.
-   */
-  void onCommentEdited ();
-
-  /**
    * @return How often was the entry reported as spam. Always &ge; 0.
    */
   @Nonnegative
   int getSpamReportCount ();
-
-  /**
-   * Increment the spam report count.
-   */
-  void onCommentSpamReport ();
 
   // content vars
 

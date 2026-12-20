@@ -114,10 +114,9 @@ public final class CommentThread implements ICommentThread
   public EChange updateCommentState (@Nullable final String sCommentID, @NonNull final ECommentState eNewState)
   {
     final IComment aComment = m_aTree.getItemDataWithID (sCommentID);
-    if (aComment == null)
-      return EChange.UNCHANGED;
-
-    return aComment.setState (eNewState);
+    if (aComment instanceof final IMutableComment aMutableComment)
+      return aMutableComment.setState (eNewState);
+    return EChange.UNCHANGED;
   }
 
   @Nonnegative

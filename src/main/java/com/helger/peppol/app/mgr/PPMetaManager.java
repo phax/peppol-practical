@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.exception.InitializationException;
 import com.helger.dao.DAOException;
@@ -34,6 +35,7 @@ import com.helger.scope.singleton.AbstractGlobalSingleton;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class PPMetaManager extends AbstractGlobalSingleton
 {
   public static final String CRMGROUP_XML = "crm/group.xml";

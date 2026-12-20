@@ -19,7 +19,6 @@ package com.helger.peppol.secure;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.Locale;
-import java.util.stream.Collectors;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -30,6 +29,7 @@ import com.helger.base.email.EmailAddressHelper;
 import com.helger.base.name.IHasDisplayName;
 import com.helger.base.state.EValidity;
 import com.helger.base.string.StringHelper;
+import com.helger.base.string.StringImplode;
 import com.helger.collection.commons.CommonsHashSet;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.collection.commons.ICommonsSet;
@@ -326,10 +326,9 @@ public final class PageSecureCRMSubscriber extends AbstractAppWebPageForm <ICRMS
       aRow.addCell (PDTToString.getAsString (aCurObject.hasLastModificationDateTime () ? aCurObject.getLastModificationDateTime ()
                                                                                        : aCurObject.getCreationDateTime (),
                                              aDisplayLocale));
-      aRow.addCell (HCExtHelper.nl2divList (aCurObject.getAllAssignedGroups ()
-                                                      .stream ()
-                                                      .map (ICRMGroup::getDisplayName)
-                                                      .collect (Collectors.joining ("\n"))));
+      aRow.addCell (HCExtHelper.nl2divList (StringImplode.getImplodedMapped ('\n',
+                                                                         aCurObject.getAllAssignedGroups (),
+                                                                         ICRMGroup::getDisplayName)));
       final IHCCell <?> aActionCell = aRow.addCell ();
       aActionCell.addChildren (createEditLink (aWPEC, aCurObject),
                                new HCTextNode (" "),

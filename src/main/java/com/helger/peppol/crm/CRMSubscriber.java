@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -37,6 +38,7 @@ import com.helger.masterdata.person.ESalutation;
 import com.helger.photon.security.object.StubObject;
 import com.helger.tenancy.AbstractBusinessObject;
 
+@NotThreadSafe
 public class CRMSubscriber extends AbstractBusinessObject implements ICRMSubscriber
 {
   public static final ObjectType OT_CRM_SUBSCRIBER = new ObjectType ("crm-subscriber");

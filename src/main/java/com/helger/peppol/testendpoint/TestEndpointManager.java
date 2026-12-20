@@ -22,6 +22,8 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
@@ -42,13 +44,13 @@ import com.helger.xml.microdom.IMicroElement;
 import com.helger.xml.microdom.MicroDocument;
 import com.helger.xml.microdom.convert.MicroTypeConverter;
 
-import jakarta.annotation.Nonnull;
-
+@ThreadSafe
 public final class TestEndpointManager extends AbstractPhotonSimpleDAO
 {
   private static final String ELEMENT_ROOT = "testendpoints";
   private static final String ELEMENT_ITEM = "testendpoint";
 
+  @GuardedBy ("m_aRWLock")
   private final ICommonsMap <String, TestEndpoint> m_aMap = new CommonsHashMap <> ();
 
   public TestEndpointManager (@NonNull @Nonempty final String sFilename) throws DAOException
@@ -236,7 +238,7 @@ public final class TestEndpointManager extends AbstractPhotonSimpleDAO
 
   @NonNull
   @ReturnsMutableCopy
-  public ICommonsList <TestEndpoint> getAllTestEndpoints (@Nonnull final Predicate <? super TestEndpoint> aFilter)
+  public ICommonsList <TestEndpoint> getAllTestEndpoints (@NonNull final Predicate <? super TestEndpoint> aFilter)
   {
     m_aRWLock.readLock ().lock ();
     try

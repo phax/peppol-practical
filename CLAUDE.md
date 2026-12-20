@@ -18,7 +18,7 @@ mvn -DskipTests clean package        # Package WAR without tests
 
 **Local development**: Run `com.helger.peppol.jetty.RunInJettyPP` from IDE or test classpath → launches Jetty on `http://localhost:8080/`.
 
-**Docker**: `mvn clean package && docker build -t peppol-practical .` → Tomcat 10.1 on JDK 17.
+**Docker**: `mvn clean package && docker build -t peppol-practical .` → Tomcat 10.1 on JDK 21.
 
 ## Architecture
 
@@ -31,7 +31,7 @@ mvn -DskipTests clean package        # Package WAR without tests
 | `app` | Application config, menus, initialization (`CPPApp`, `AppSecurity`) |
 | `pub` | Public-facing pages (SMP/SML queries, validation, tools) |
 | `secure` | Authenticated admin pages |
-| `rest` | REST API endpoints (rate-limited) |
+| `rest` | REST API endpoints (rate-limited); executors are self-typed, e.g. `APIGetAllVESIDs extends AbstractPPAPIExecutor <APIGetAllVESIDs>` |
 | `ws` | SOAP web service endpoints (WSDL-generated) |
 | `servlet` | Servlet/filter setup, application lifecycle |
 | `ui` | Shared UI components and layouts |
@@ -75,9 +75,10 @@ The application version is available at runtime via `com.helger.peppol.CPeppolPr
 - **ph-jscompress-maven-plugin** — minifies JS from `src/main/webapp`
 - **ph-csscompress-maven-plugin** — minifies CSS from `src/main/webapp`
 - **jaxws-maven-plugin** — generates JAXB/JAX-WS code from WSDL
+- **forbiddenapis** — bans unsafe JDK APIs in main and test code (signatures from `com.helger:ph-forbidden-apis`); `System.out`/`System.err` fail the build, use a logger
 
 ## Requirements
 
-- Java 11+ to build (Java 17 in Docker, Java 21 works locally)
+- Java 21+ to build (`java.version` 21; CI builds on 21 and 25, Docker runs Tomcat on JDK 21)
 - Maven 3.9+
-- Parent POM: `com.helger:parent-pom:3.0.3`
+- Parent POM: `com.helger:parent-pom:3.2.0`

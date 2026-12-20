@@ -38,6 +38,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.url.URLHelper;
 import com.helger.cache.regex.RegExHelper;
@@ -168,7 +169,7 @@ public class PagePublicToolsSMPSML extends AbstractAppWebPage
               if (bIsCertificateEntry)
                 ++nCertificateCount;
               LOGGER.info ("  Alias '" +
-                           sAlias +
+                           LogEscapeHelper.getEscaped (sAlias) +
                            "'" +
                            (bIsKeyEntry ? " [key entry]" : "") +
                            (bIsCertificateEntry ? " [certificate]" : ""));
@@ -193,7 +194,7 @@ public class PagePublicToolsSMPSML extends AbstractAppWebPage
                                             "' in the keystore is not valid before " +
                                             PDTToString.getAsString (aNotBefore, aDisplayLocale) +
                                             "!";
-                        LOGGER.error (sMsg);
+                        LOGGER.error (LogEscapeHelper.getEscaped (sMsg));
                         aFormErrors.addFieldError (FIELD_KEYSTORE_FILE, sMsg);
                         nInvalidKeyCount++;
                       }
@@ -204,7 +205,7 @@ public class PagePublicToolsSMPSML extends AbstractAppWebPage
                                             "' in the keystore is not valid after " +
                                             PDTToString.getAsString (aNotAfter, aDisplayLocale) +
                                             "!";
-                        LOGGER.error (sMsg);
+                        LOGGER.error (LogEscapeHelper.getEscaped (sMsg));
                         aFormErrors.addFieldError (FIELD_KEYSTORE_FILE, sMsg);
                         nInvalidKeyCount++;
                       }
@@ -339,7 +340,7 @@ public class PagePublicToolsSMPSML extends AbstractAppWebPage
                             "' to the SML '" +
                             aSMLInfo.getSMLInfo ().getManagementServiceURL () +
                             "'.";
-        LOGGER.info (sMsg);
+        LOGGER.info (LogEscapeHelper.getEscaped (sMsg));
         aNodeList.addChild (success (sMsg));
         AuditHelper.onAuditExecuteSuccess ("smp-sml-create",
                                            sSMPID,
@@ -355,7 +356,7 @@ public class PagePublicToolsSMPSML extends AbstractAppWebPage
                             "' to the SML '" +
                             aSMLInfo.getSMLInfo ().getManagementServiceURL () +
                             "'.";
-        LOGGER.warn (sMsg + " Technical details:", ex);
+        LOGGER.warn (LogEscapeHelper.getEscaped (sMsg) + " Technical details:", ex);
         aNodeList.addChild (error (sMsg).addChild (BootstrapTechnicalUI.getTechnicalDetailsNode (ex, aDisplayLocale)));
         AuditHelper.onAuditExecuteFailure ("smp-sml-create",
                                            sSMPID,
@@ -426,7 +427,7 @@ public class PagePublicToolsSMPSML extends AbstractAppWebPage
                             "' at the SML '" +
                             aSMLInfo.getSMLInfo ().getManagementServiceURL () +
                             "'.";
-        LOGGER.info (sMsg);
+        LOGGER.info (LogEscapeHelper.getEscaped (sMsg));
         aNodeList.addChild (success (sMsg));
         AuditHelper.onAuditExecuteSuccess ("smp-sml-update",
                                            sSMPID,
@@ -442,7 +443,7 @@ public class PagePublicToolsSMPSML extends AbstractAppWebPage
                             "' to the SML '" +
                             aSMLInfo.getSMLInfo ().getManagementServiceURL () +
                             "'.";
-        LOGGER.warn (sMsg + " Technical details:", ex);
+        LOGGER.warn (LogEscapeHelper.getEscaped (sMsg) + " Technical details:", ex);
         aNodeList.addChild (error (sMsg).addChild (BootstrapTechnicalUI.getTechnicalDetailsNode (ex, aDisplayLocale)));
         AuditHelper.onAuditExecuteFailure ("smp-sml-update",
                                            sSMPID,
@@ -500,7 +501,7 @@ public class PagePublicToolsSMPSML extends AbstractAppWebPage
                             "' from the SML '" +
                             aSMLInfo.getSMLInfo ().getManagementServiceURL () +
                             "'.";
-        LOGGER.info (sMsg);
+        LOGGER.info (LogEscapeHelper.getEscaped (sMsg));
         aNodeList.addChild (success (sMsg));
         AuditHelper.onAuditExecuteSuccess ("smp-sml-delete", sSMPID, aSMLInfo.getSMLInfo ().getManagementServiceURL ());
       }
@@ -511,7 +512,7 @@ public class PagePublicToolsSMPSML extends AbstractAppWebPage
                             "' from the SML '" +
                             aSMLInfo.getSMLInfo ().getManagementServiceURL () +
                             "'.";
-        LOGGER.warn (sMsg + " Technical details:", ex);
+        LOGGER.warn (LogEscapeHelper.getEscaped (sMsg) + " Technical details:", ex);
         aNodeList.addChild (error (sMsg).addChild (BootstrapTechnicalUI.getTechnicalDetailsNode (ex, aDisplayLocale)));
         AuditHelper.onAuditExecuteFailure ("smp-sml-delete",
                                            sSMPID,

@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EChange;
 import com.helger.base.string.StringHelper;
 import com.helger.base.type.ITypedObject;
@@ -110,13 +111,13 @@ public final class AjaxExecutorCommentDelete implements IAjaxExecutor, IHCBootst
 
     // Somebody played around with the API
     LOGGER.warn ("Failed to resolve comment object type '" +
-                 sObjectType +
+                 LogEscapeHelper.getEscaped (sObjectType) +
                  "' and/or object ID '" +
-                 sObjectID +
+                 LogEscapeHelper.getEscaped (sObjectID) +
                  "' for deletion of comment '" +
-                 sCommentID +
+                 LogEscapeHelper.getEscaped (sCommentID) +
                  "' in thread '" +
-                 sCommentThreadID +
+                 LogEscapeHelper.getEscaped (sCommentThreadID) +
                  "'");
     aAjaxResponse.createNotFound ();
   }

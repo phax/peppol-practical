@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.type.ITypedObject;
 import com.helger.base.type.ObjectType;
@@ -125,7 +126,11 @@ public final class AjaxExecutorCommentCreateThread implements IAjaxExecutor, IHC
     }
 
     // Somebody played around with the API
-    LOGGER.warn ("Failed to resolve comment object type '" + sObjectType + "' and/or object ID '" + sObjectID + "'");
+    LOGGER.warn ("Failed to resolve comment object type '" +
+                 LogEscapeHelper.getEscaped (sObjectType) +
+                 "' and/or object ID '" +
+                 LogEscapeHelper.getEscaped (sObjectID) +
+                 "'");
     aAjaxResponse.createNotFound ();
   }
 }

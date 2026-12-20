@@ -16,13 +16,7 @@
  */
 package com.helger.peppol.servlet;
 
-import java.net.HttpURLConnection;
-import java.net.URI;
-import java.net.URL;
-
 import org.jspecify.annotations.NonNull;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.slf4j.bridge.SLF4JBridgeHandler;
 
 import com.helger.base.debug.GlobalDebug;
@@ -64,8 +58,6 @@ import jakarta.servlet.ServletContext;
  */
 public final class AppWebAppListener extends WebAppListenerBootstrap
 {
-  private static final Logger LOGGER = LoggerFactory.getLogger (AppWebAppListener.class);
-
   @Override
   protected String getInitParameterDebug (@NonNull final ServletContext aSC)
   {
@@ -127,17 +119,6 @@ public final class AppWebAppListener extends WebAppListenerBootstrap
     // Default in peppol-commons became CRL_BEFORE_OCSP
 
     SharedUIHelper.setApplicationName ("Peppol Practical");
-
-    if (false)
-      try
-      {
-        final URL url = URI.create ("http://www.orf.at").toURL ();
-        final HttpURLConnection con = (HttpURLConnection) url.openConnection ();
-        // On server: sun.net.www.protocol.http.HttpURLConnection
-        LOGGER.info ("!!! URL Connection of type " + con.getClass ().getName ());
-      }
-      catch (final Exception ex)
-      {}
   }
 
   @Override

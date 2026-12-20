@@ -18,18 +18,21 @@ package com.helger.peppol.supplementary.tools;
 
 import java.io.File;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDate;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.jspecify.annotations.NonNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsLinkedHashMap;
 import com.helger.collection.commons.CommonsLinkedHashSet;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.collection.commons.ICommonsOrderedMap;
 import com.helger.collection.commons.ICommonsOrderedSet;
+import com.helger.datetime.helper.PDTFactory;
 import com.helger.io.file.SimpleFileIO;
 import com.helger.peppol.validate.VESRegistry;
 import com.helger.peppol.validate.ctrl.HCVESSelect;
@@ -39,6 +42,7 @@ import com.helger.phive.xml.source.IValidationSourceXML;
 
 public final class MainListVESIDs
 {
+  private static final Logger LOGGER = LoggerFactory.getLogger (MainListVESIDs.class);
   private static final String DEPRECATED_MARK = " <strong>(Deprecated)</strong>";
   private static final Pattern LI_PATTERN = Pattern.compile ("<li><code>([^<]+)</code>.*</li>");
 
@@ -87,7 +91,7 @@ public final class MainListVESIDs
   private static ICommonsOrderedMap <String, String> _parsePreviousEntries (@NonNull final String sOldPayload)
   {
     final ICommonsOrderedMap <String, String> aMap = new CommonsLinkedHashMap <> ();
-    for (final String sRawLine : sOldPayload.split ("\\r?\\n"))
+    for (final String sRawLine : StringHelper.getExploded ('\n', sOldPayload))
     {
       final String sLine = sRawLine.trim ();
       final Matcher aMatcher = LI_PATTERN.matcher (sLine);
@@ -121,7 +125,7 @@ public final class MainListVESIDs
     if (nIdx < 0)
       throw new IllegalStateException ("Missing news anchor in " + aFile);
 
-    final String sToday = LocalDate.now ().toString ();
+    final String sToday = PDTFactory.getCurrentLocalDate ().toString ();
     final StringBuilder aSB = new StringBuilder ();
     aSB.append ("\n\n    <h3>").append (sToday).append (" - Document Validation extended</h3>\n");
     aSB.append ("    \n");
@@ -145,7 +149,7 @@ public final class MainListVESIDs
                                             .append (sOld, nInsertAt, sOld.length ())
                                             .toString ();
     SimpleFileIO.writeFile (aFile, sNew, StandardCharsets.UTF_8);
-    System.out.println ("Finished updating " + aFile.getAbsolutePath ());
+    LOGGER.info ("Finished updating " + aFile.getAbsolutePath ());
   }
 
   public static void main (final String [] args)
@@ -203,18 +207,18 @@ public final class MainListVESIDs
                                             .append (sOld, nEnd, sOld.length ())
                                             .toString ();
     SimpleFileIO.writeFile (aFile, sNew, StandardCharsets.UTF_8);
-    System.out.println ("Finished updating " + aFile.getAbsolutePath ());
-    System.out.println ("Delta: " +
-                        aAdded.size () +
-                        " added, " +
-                        aNewlyDeprecated.size () +
-                        " newly deprecated, " +
-                        aRemoved.size () +
-                        " removed");
+    LOGGER.info ("Finished updating " + aFile.getAbsolutePath ());
+    LOGGER.info ("Delta: " +
+                 aAdded.size () +
+                 " added, " +
+                 aNewlyDeprecated.size () +
+                 " newly deprecated, " +
+                 aRemoved.size () +
+                 " removed");
 
     if (!aAdded.isEmpty () || !aRemoved.isEmpty ())
       _patchNewsXml (aAdded, aRemoved);
     else
-      System.out.println ("No additions/removals - news.xml left untouched");
+      LOGGER.info ("No additions/removals - news.xml left untouched");
   }
 }

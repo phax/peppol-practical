@@ -19,6 +19,7 @@ package com.helger.peppol.crm;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
 import com.helger.base.tostring.ToStringGenerator;
@@ -26,6 +27,7 @@ import com.helger.base.type.ObjectType;
 import com.helger.photon.security.object.StubObject;
 import com.helger.tenancy.AbstractBusinessObject;
 
+@NotThreadSafe
 public class CRMGroup extends AbstractBusinessObject implements ICRMGroup
 {
   public static final ObjectType OT_CRM_GROUP = new ObjectType ("crm-group");

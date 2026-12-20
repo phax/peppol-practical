@@ -29,7 +29,8 @@ import com.helger.diagnostics.error.level.IErrorLevel;
 import com.helger.json.IJsonObject;
 import com.helger.json.JsonObject;
 
-public abstract class AbstractJsonBasedAPIExecutor extends AbstractPPAPIExecutor
+public abstract class AbstractJsonBasedAPIExecutor <IMPLTYPE extends AbstractJsonBasedAPIExecutor <IMPLTYPE>> extends
+                                                   AbstractPPAPIExecutor <IMPLTYPE>
 {
   @NonNull
   protected static String getErrorLevel (@NonNull final IErrorLevel aErrorLevel)

@@ -35,12 +35,12 @@ import com.helger.photon.security.login.LoggedInUserManager;
 import com.helger.photon.security.user.IUser;
 
 /**
- * Default implementation of the {@link IComment} interface.
+ * Default implementation of the {@link IMutableComment} interface.
  *
  * @author Philip Helger
  */
 @NotThreadSafe
-public final class Comment implements IComment
+public final class Comment implements IMutableComment
 {
   public static final ObjectType TYPE_COMMENT = new ObjectType ("comment");
 

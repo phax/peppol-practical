@@ -60,6 +60,13 @@ public final class CommentTest
       LOGGER.info (MicroWriter.getNodeAsString (MicroTypeConverter.convertToMicroElement (aComment, "comment")));
 
     TestHelper.testDefaultSerialization (aComment);
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aComment,
+                                                                     new Comment ("unittest",
+                                                                                  ECommentState.APPROVED,
+                                                                                  "userid",
+                                                                                  "creatorname",
+                                                                                  "title",
+                                                                                  "text"));
     XMLTestHelper.testMicroTypeConversion (aComment);
   }
 }

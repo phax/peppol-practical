@@ -29,7 +29,7 @@ RUN unzip app.war -d /app
 
 # Stage 2
 
-FROM tomcat:10.1-jdk17
+FROM tomcat:10.1-jdk21
 
 # Block the compromised eMudhra intermediate CA certificates (16 certificates, including the
 # ones cross-signed by Sectigo AAA), see https://github.com/phax/phoss-ap/issues/115

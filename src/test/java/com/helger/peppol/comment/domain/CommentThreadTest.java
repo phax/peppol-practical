@@ -29,6 +29,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.photon.app.mock.PhotonAppTestRule;
+import com.helger.unittest.support.TestHelper;
 import com.helger.xml.microdom.convert.MicroTypeConverter;
 import com.helger.xml.microdom.serialize.MicroWriter;
 import com.helger.xml.mock.XMLTestHelper;
@@ -91,5 +92,12 @@ public final class CommentThreadTest
                                                                                           "commentthread")));
 
     XMLTestHelper.testMicroTypeConversion (aCommentThread);
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aCommentThread,
+                                                                     new CommentThread (new Comment ("unittest",
+                                                                                                     ECommentState.APPROVED,
+                                                                                                     "userid",
+                                                                                                     "creatorname",
+                                                                                                     "title",
+                                                                                                     "text")));
   }
 }
